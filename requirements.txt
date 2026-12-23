@@ -1,0 +1,31 @@
+
+#  Python version: 3.11
+
+# Deep Learning
+torch==2.5.1
+torchvision==0.20.1
+
+# Numerical Computing
+numpy==1.26.4
+scipy==1.14.1
+
+# Data Processing
+pandas==2.2.3
+scikit-learn==1.5.2
+Pillow==11.0.0
+
+# Visualization
+matplotlib==3.9.2
+seaborn==0.13.2
+
+# Configuration Management
+PyYAML==6.0.2
+
+# Progress Bar
+tqdm==4.67.1
+
+# Experiment Tracking
+tensorboard==2.18.0
+
+# Testing
+pytest==8.3.3
