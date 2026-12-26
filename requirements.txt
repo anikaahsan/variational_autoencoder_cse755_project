@@ -29,3 +29,6 @@ tensorboard==2.18.0
 
 # Testing
 pytest==8.3.3
+
+# Notebook Kernel
+ipykernel==7.4.0
