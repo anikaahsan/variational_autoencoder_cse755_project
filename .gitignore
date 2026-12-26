@@ -28,3 +28,6 @@ runs/
 
 # Temporary files
 *.tmp
+
+# Dataset
+dataset/
