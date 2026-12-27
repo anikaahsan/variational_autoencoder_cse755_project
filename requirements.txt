@@ -32,3 +32,4 @@ pytest==8.3.3
 
 # Notebook Kernel
 ipykernel==7.4.0
+nbformat==5.11.1
