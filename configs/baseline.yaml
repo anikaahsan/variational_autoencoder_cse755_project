@@ -1,0 +1,7 @@
+run_name: R1_baseline
+seed: 1194
+beta: 1.0
+latent_dim: 8
+epochs: 20
+lr: 0.001
+batch_size: 128
