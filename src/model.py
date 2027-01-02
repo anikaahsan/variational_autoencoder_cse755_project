@@ -10,9 +10,14 @@ class CNN_VAE(nn.Module):
         # Encoder: [B, 1, 28, 28] -> [B, 64, 7, 7].
         self.encoder_net = nn.Sequential(
             nn.Conv2d(1, 32, kernel_size=4, stride=2, padding=1),
-            nn.ReLU(),
+            nn.LeakyReLU(0.01),
+
             nn.Conv2d(32, 64, kernel_size=4, stride=2, padding=1),
-            nn.ReLU(),
+            nn.LeakyReLU(0.01),
+
+            # Refine spatial features while preserving resolution.
+            nn.Conv2d(64, 64, kernel_size=3, stride=1, padding=1),
+            nn.LeakyReLU(0.01),
         )
         self.flatten = nn.Flatten()
 
