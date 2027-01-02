@@ -11,7 +11,15 @@ def reconstruction_loss(x_logits, x):
 
 
 def kl_per_dimension(mu, logvar):
-    """KL(q(z|x) || N(0, I)) for each latent dimension, mean over the batch."""
+    # KL for each latent dimension, mean over the batch
     kl = -0.5 * (1 + logvar - mu.pow(2) - logvar.exp())
     return kl.mean(dim=0)
 
+
+def vae_loss(x_logits, x, mu, logvar, beta=1.0):
+    # Return total loss, reconstruction term, KL term and per dimension KL
+    recon = reconstruction_loss(x_logits, x)
+    kl_dims = kl_per_dimension(mu, logvar)
+    kl = kl_dims.sum()
+    total = recon + beta * kl
+    return total, recon, kl, kl_dims 
