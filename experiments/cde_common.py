@@ -64,6 +64,15 @@ def load_config(run):
     return cfg
 
 
+def _real_model_class():
+    """Return the VAE class from src/model.py (named CNN_VAE or VAE), or None."""
+    try:
+        import src.model as model_module
+    except ImportError:
+        return None
+    return getattr(model_module, "CNN_VAE", None) or getattr(model_module, "VAE", None)
+
+
 def load_model(run, device, use_stub=False):
     """Return (model in eval mode, config, is_stub)."""
     cfg = load_config(run)
@@ -71,12 +80,11 @@ def load_model(run, device, use_stub=False):
     weights = RESULTS_DIR / run / "model.pt"
 
     if not use_stub:
-        try:
-            from src.model import VAE
-        except ImportError:
+        model_cls = _real_model_class()
+        if model_cls is None:
             warnings.warn("src/model.py not available; using the stand-in model.")
         else:
-            model = VAE(latent_dim=latent_dim).to(device)
+            model = model_cls(latent_dim=latent_dim).to(device)
             if weights.exists():
                 state = torch.load(weights, map_location=device, weights_only=True)
                 model.load_state_dict(state)
