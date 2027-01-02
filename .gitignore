@@ -31,3 +31,11 @@ runs/
 
 # Dataset
 dataset/
+.DS_Store
+.github/modernize/
+.venv/
+data/
+*.pt
+*.pth
+checkpoints/
+__pycache__/
